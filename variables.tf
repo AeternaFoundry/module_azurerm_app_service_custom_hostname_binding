@@ -44,11 +44,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.app_service_custom_hostname_bindings : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.app_service_custom_hostname_bindings : (
+        v.ssl_state == null || (contains(["IpBasedEnabled", "SniEnabled"], v.ssl_state))
+      )
+    ])
+    error_message = "must be one of: IpBasedEnabled, SniEnabled"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.app_service_custom_hostname_bindings : (
         v.thumbprint == null || (length(v.thumbprint) > 0)
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
