@@ -6,5 +6,14 @@ resource "azurerm_app_service_custom_hostname_binding" "app_service_custom_hostn
   resource_group_name = each.value.resource_group_name
   ssl_state           = each.value.ssl_state
   thumbprint          = each.value.thumbprint
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
