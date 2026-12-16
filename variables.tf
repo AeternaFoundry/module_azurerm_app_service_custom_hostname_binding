@@ -64,7 +64,7 @@ EOT
         v.ssl_state == null || (contains(["IpBasedEnabled", "SniEnabled"], v.ssl_state))
       )
     ])
-    error_message = "must be one of: IpBasedEnabled, SniEnabled"
+    error_message = "must be one of: \"IpBasedEnabled\", \"SniEnabled\""
   }
   validation {
     condition = alltrue([
